@@ -255,19 +255,26 @@ class _HomeScreenState extends State<HomeScreen> {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: DropdownButtonHideUnderline(
-                  child: DropdownButton<String>(
-                    value: tipoSeleccionado,
-                    dropdownColor: const Color(0xFF2B3139),
-                    isExpanded: true,
-                    icon: const Icon(Icons.arrow_drop_down, color: Color(0xFFFCD535)),
-                    items: ['GASTO', 'INGRESO'].map((String value) {
-                      return DropdownMenuItem<String>(
-                        value: value,
-                        child: Text(value, style: const TextStyle(color: Colors.white)),
+                  child: StatefulBuilder(
+                    builder: (context, actualizarTipo) {
+                      return DropdownButton<String>(
+                        value: tipoSeleccionado,
+                        dropdownColor: const Color(0xFF2B3139),
+                        isExpanded: true,
+                        icon: const Icon(Icons.arrow_drop_down, color: Color(0xFFFCD535)),
+                        items: ['GASTO', 'INGRESO'].map((String value) {
+                          return DropdownMenuItem<String>(
+                            value: value,
+                            child: Text(value, style: const TextStyle(color: Colors.white)),
+                          );
+                        }).toList(),
+                        onChanged: (nuevoValor) {
+                          if (nuevoValor == null) return;
+                          actualizarTipo(() {
+                            tipoSeleccionado = nuevoValor;
+                          });
+                        },
                       );
-                    }).toList(),
-                    onChanged: (nuevoValor) {
-                      tipoSeleccionado = nuevoValor!;
                     },
                   ),
                 ),
